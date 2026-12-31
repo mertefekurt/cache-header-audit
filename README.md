@@ -1,31 +1,44 @@
-# Cache Header Audit
+# cache-header-audit
 
-![Cache Header Audit cover](assets/readme-cover.svg)
+Requests a URL and scores its HTTP cache headers.
 
-Audit HTTP cache headers from the command line.
+## Install
 
-`Python`
-
-## Start here
+Requires Python 3.10 or newer.
 
 ```bash
 git clone https://github.com/mertefekurt/cache-header-audit.git
 cd cache-header-audit
-python -m pip install -e ".[dev]"
-cache-header-audit --help
+python -m pip install .
 ```
 
-## Project map
+## Example
+
+```bash
+cache-header-audit https://example.com
+```
 
 ```text
-src/            package source
-tests/          test coverage
-.gitignore      project file
-pyproject.toml  package metadata
+url                  score  grade  primary issue
+---------------------------------------------------------------
+https://example.com     25    F    missing Cache-Control header
 ```
 
-## Repository
+## Details
 
-[Open the source on GitHub →](https://github.com/mertefekurt/cache-header-audit)
+- Pass several URLs to compare them.
+- `--fail-under SCORE` exits with `2` when a URL scores too low.
+- `--method GET` helps with servers that do not answer `HEAD` requests.
+- `--json` prints the full report.
+- The score is a heuristic. Private pages often should not be cached at all.
 
-[MIT License](LICENSE)
+## Development
+
+```bash
+python -m pip install -e . pytest
+pytest
+```
+
+## License
+
+[MIT](LICENSE)
